@@ -1,0 +1,10 @@
+storage\FileActionsWithSerialisation.class
+exceptions\InvalidParameterException.class
+geometry2d\Rectangle.class
+geometry2d\Figure.class
+storage\FileActions.class
+exceptions\FileReadException.class
+app\Main.class
+geometry3d\Cylinder.class
+storage\TextFileActions.class
+geometry2d\Circle.class
