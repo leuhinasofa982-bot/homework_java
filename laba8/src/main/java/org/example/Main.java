@@ -17,5 +17,6 @@ public class Main {
         oddThread.start();
         evenThread.start();
         //2
+
     }
 }
