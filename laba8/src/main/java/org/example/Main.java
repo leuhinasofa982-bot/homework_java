@@ -1,5 +1,9 @@
 package org.example;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.*;
+
 public class Main {
     static void main() {
         //1
@@ -30,5 +34,13 @@ public class Main {
         producerThread.start();
         consumer1Thread.start();
         consumer2Thread.start();
+        //--------------------------------------------------------------------
+        //3
+        ShoeWarehouse warehouse2 = new ShoeWarehouse();
+
+        ExecutorService producerExecutor = Executors.newSingleThreadExecutor();
+        Producer exProducer = new Producer(warehouse2, 10);
+        producerExecutor.submit(exProducer);
+
     }
 }
