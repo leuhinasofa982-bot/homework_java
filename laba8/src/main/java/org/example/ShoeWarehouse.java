@@ -36,6 +36,9 @@ public class ShoeWarehouse {
     public void shutdown(){
         consumerExecutor.shutdown();
     }
+    public void shutdownNow() {
+        consumerExecutor.shutdownNow();
+    }
     public boolean awaitTermination() throws InterruptedException{
         return consumerExecutor.awaitTermination(1, TimeUnit.MINUTES);
     }
