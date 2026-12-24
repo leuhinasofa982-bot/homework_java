@@ -1,0 +1,18 @@
+<configuration>
+    <property name="pattern" value="%date %-5level %logger - %msg%n%ex"/>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder><pattern>${pattern}</pattern><charset>UTF-8</charset></encoder>
+    </appender>
+    <appender name="ERRORS" class="ch.qos.logback.core.FileAppender">
+        <file>${chat.logDir:-logs}/errors.log</file>
+        <append>true</append>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <encoder><pattern>${pattern}</pattern><charset>UTF-8</charset></encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ERRORS"/>
+    </root>
+</configuration>

@@ -1,0 +1,47 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-text-fill: #163d45;
+}
+.sky { -fx-background-color: linear-gradient(to bottom right, #f8e6ce, #daeee7 54%, #8ecdc4); }
+.card {
+    -fx-padding: 30 38 20 38;
+    -fx-background-color: #fffdf8;
+    -fx-background-radius: 28;
+    -fx-effect: dropshadow(gaussian, rgba(10,55,59,.16), 42, .04, 0, 14);
+}
+.label { -fx-text-fill: #163d45; }
+.heading { -fx-font-size: 26px; -fx-font-weight: bold; }
+.eyebrow { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #587575; -fx-padding: 0 0 8 0; }
+.text-field {
+    -fx-background-color: #f3f7f5;
+    -fx-border-color: #d3e2dd;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 11 15;
+    -fx-prompt-text-fill: #627976;
+    -fx-highlight-fill: #196965;
+}
+.text-field:focused { -fx-border-color: #208681; -fx-background-color: white; }
+.button {
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-background-color: #146663;
+    -fx-text-fill: white;
+    -fx-padding: 12 20;
+    -fx-background-radius: 12;
+}
+.button:hover { -fx-background-color: #21827c; }
+.button:pressed { -fx-background-color: #0c4949; }
+.quiet { -fx-background-color: transparent; -fx-text-fill: #176765; }
+.quiet:hover { -fx-background-color: #deefeb; }
+.feedback { -fx-text-fill: #9c4924; -fx-font-size: 13px; -fx-padding: 2 10; }
+.room { -fx-background-color: #eff5f3; }
+.bar { -fx-background-color: #fffdf8; -fx-padding: 18 24; }
+.scroll-pane, .scroll-pane > .viewport, .scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #aacac5; -fx-background-radius: 10; }
+.mine, .theirs { -fx-padding: 11 17; -fx-background-radius: 18 18 18 4; -fx-background-color: white; }
+.mine { -fx-background-radius: 18 18 4 18; -fx-background-color: #c4eee2; }
+.meta, .user { -fx-font-weight: bold; -fx-text-fill: #11635d; -fx-font-size: 13px; }
+.notice { -fx-text-fill: #546f71; -fx-font-size: 13px; }
+.user { -fx-background-color: #ffe8c9; -fx-background-radius: 20; -fx-padding: 7 14; }

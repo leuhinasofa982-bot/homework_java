@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="chat.controller.ChatController"
+           stylesheets="@chat.css" styleClass="sky">
+    <VBox fx:id="auth" alignment="CENTER" spacing="13" maxWidth="416" maxHeight="-Infinity" styleClass="card">
+        <StackPane minHeight="66">
+            <SVGPath fill="#ffb965" translateY="-15" content="M 0 16 L 36 23 L 0 30 Z M 100 16 L 64 23 L 100 30 Z"/>
+            <SVGPath fill="#176765" content="M 50 0 L 67 13 L 33 13 Z M 37 17 H 63 V 32 H 37 Z M 40 36 H 60 L 66 66 H 34 Z M 26 70 Q 38 63 50 70 T 74 70 L 74 76 Q 62 83 50 76 T 26 76 Z"/>
+            <SVGPath fill="#fffdf8" translateY="-15" content="M0 0 H10 V10 H0 Z"/>
+        </StackPane>
+        <Label fx:id="title" styleClass="heading"/>
+        <Label text="МАЯК    /    ОБЩИЙ ЧАТ" styleClass="eyebrow"/>
+        <TextField fx:id="username" promptText="Логин" accessibleText="Логин" onAction="#authorize"/>
+        <PasswordField fx:id="password" promptText="Пароль" accessibleText="Пароль" onAction="#authorize"/>
+        <PasswordField fx:id="confirmation" promptText="Повторите пароль" accessibleText="Повторите пароль" onAction="#authorize"/>
+        <Label fx:id="status" minHeight="40" wrapText="true" textAlignment="CENTER" styleClass="feedback"/>
+        <Button fx:id="submit" maxWidth="Infinity" onAction="#authorize"/>
+        <Button fx:id="toggle" styleClass="quiet" onAction="#switchForm"/>
+    </VBox>
+    <VBox fx:id="chat" visible="false" styleClass="room">
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="bar">
+            <VBox spacing="4">
+                <Label text="Общий чат" styleClass="heading"/>
+                <HBox spacing="12">
+                    <Label text="●  Подключено" styleClass="meta"/>
+                    <Label fx:id="online" styleClass="notice"/>
+                </HBox>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="account" styleClass="user" minWidth="80"/>
+            <Button text="Выйти" fx:id="exit" styleClass="quiet" onAction="#logout"/>
+        </HBox>
+        <ScrollPane fx:id="history" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <VBox fx:id="messages" spacing="12">
+                <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            </VBox>
+        </ScrollPane>
+        <Label fx:id="error" styleClass="feedback" visible="false"/>
+        <HBox spacing="12" alignment="CENTER" styleClass="bar">
+            <TextField fx:id="draft" promptText="Напишите сообщение…" HBox.hgrow="ALWAYS" onAction="#send"/>
+            <Button fx:id="sendButton" text="Отправить" onAction="#send"/>
+        </HBox>
+    </VBox>
+</StackPane>
