@@ -4,44 +4,163 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.CalculatorController"
       spacing="10"
       prefWidth="300"
-      prefHeight="400">
+      prefHeight="470"
+      stylesheets="@calculator.css">
 
     <TextField fx:id="display"
         text="0"
         editable="false"
-        alignment="CENTER_RIGHT"/>
+        alignment="CENTER_RIGHT"
         prefHeight="100"
-        style="-fx-font-size: 33px;"/>
+        style="-fx-font-size: 35px;"/>
 
     <GridPane hgap="5" vgap="5">
+        <Button text="±"
+                GridPane.rowIndex="5"
+                GridPane.columnIndex="0"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"/>
+        <Button text="0"
+                GridPane.rowIndex="5"
+                GridPane.columnIndex="1"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="."
+                GridPane.rowIndex="5"
+                GridPane.columnIndex="2"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="="
+                GridPane.rowIndex="5"
+                GridPane.columnIndex="3"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 27px;"
+                styleClass="equals"/>
+
+        <Button text="1"
+                GridPane.rowIndex="4"
+                GridPane.columnIndex="0"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="2"
+                GridPane.rowIndex="4"
+                GridPane.columnIndex="1"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="3"
+                GridPane.rowIndex="4"
+                GridPane.columnIndex="2"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="+"
+                GridPane.rowIndex="4"
+                GridPane.columnIndex="3"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 27px;"
+                styleClass="operator"/>
+
         <Button text="4"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="0"/>
-        prefWidth="70"
-        prefHeight="60"
-        style="-fx-font-size: 24px;"/>
-
+                GridPane.rowIndex="3"
+                GridPane.columnIndex="0"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
         <Button text="5"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="1"/>
-
+                GridPane.rowIndex="3"
+                GridPane.columnIndex="1"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
         <Button text="6"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="2"/>
+                GridPane.rowIndex="3"
+                GridPane.columnIndex="2"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="−"
+                GridPane.rowIndex="3"
+                GridPane.columnIndex="3"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                styleClass="operator"/>
+
         <Button text="7"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="3"/>
-
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="0"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
         <Button text="8"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="4"/>
-
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="1"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
         <Button text="9"
-                GridPane.rowIndex="1"
-                GridPane.columnIndex="5"/>
-    </GridPane>
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="2"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                onAction="#handleNumber"/>
+        <Button text="×"
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="3"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                styleClass="operator"/>
 
+        <Button text="C"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="0"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 27px;"
+                styleClass="clear"/>
+        <Button text="AC"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="1"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 25px;"
+                styleClass="clear"/>
+        <Button text="\%"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="2"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 27px;"
+                styleClass="clear"/>
+        <Button text="÷"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="3"
+                prefWidth="70"
+                prefHeight="60"
+                style="-fx-font-size: 29px;"
+                styleClass="operator"/>
+    </GridPane>
 </VBox>
 

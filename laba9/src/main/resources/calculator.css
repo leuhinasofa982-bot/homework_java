@@ -1,0 +1,41 @@
+
+.root {
+    -fx-background-color: #390E1C;
+    -fx-padding: 12;
+}
+
+.text-field {
+    -fx-background-color: #240912;
+    -fx-text-fill: #F8E8EC;
+    -fx-font-size: 33px;
+    -fx-background-radius: 15;
+}
+
+.button {
+    -fx-background-color: #591C30;
+    -fx-text-fill: #F8E8EC;
+    -fx-font-size: 29px;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+}
+
+.operator {
+    -fx-background-color: #A33B58;
+}
+
+.clear {
+    -fx-background-color: #803047;
+}
+
+.equals {
+    -fx-background-color: #E4B3C1;
+    -fx-text-fill: #390E1C;
+}
+
+.button:hover {
+    -fx-background-color: #B85A75;
+}
+
+.button:pressed {
+    -fx-background-color: #C97D94;
+}
