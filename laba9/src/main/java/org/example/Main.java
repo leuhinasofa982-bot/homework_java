@@ -20,6 +20,8 @@ public class Main extends Application {
 
         scene.addEventFilter(KeyEvent.KEY_PRESSED,
                 controller::handleSpecialKeys);
+        scene.addEventFilter(KeyEvent.KEY_TYPED,
+                controller::handleKeyboard);
 
         stage.setMinWidth(310);
         stage.setMinHeight(480);

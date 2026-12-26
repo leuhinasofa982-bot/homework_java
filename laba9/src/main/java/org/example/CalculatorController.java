@@ -8,6 +8,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.KeyCode;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 
 public class CalculatorController {
     @FXML
@@ -16,9 +17,10 @@ public class CalculatorController {
     private double firstNumber;
     private String operator;
     private boolean newNumber = false;
+    private boolean hasInput = false;
     //----------------------------------------------------
     @FXML
-    private void handleKeyboard(KeyEvent event){
+    public void handleKeyboard(KeyEvent event){
         String key = event.getCharacter();
         if(key.matches("[0-9]")){
             inputNumber(key);
@@ -29,10 +31,10 @@ public class CalculatorController {
         } else if (key.equals("+")) {
             inputOperation("+");
         }else if (key.equals("-")) {
-            if (newNumber && operator != null
-                    || display.getText().equals("0")) {
+            if ((newNumber && operator != null) || !hasInput) {
                 display.setText("-0");
                 newNumber = false;
+                hasInput = true;
             } else {
                 inputOperation("−");
             }
@@ -56,6 +58,7 @@ public class CalculatorController {
         }
         newNumber = false;
         display.positionCaret(0);
+        hasInput = true;
     }
     private void inputOperation(String operation){
         if(display.getText().equals("Error")){
@@ -71,6 +74,7 @@ public class CalculatorController {
         operator = operation;
         firstNumber = Double.parseDouble(display.getText());
         newNumber = true;
+        hasInput = true;
     }
     @FXML
     public void handleSpecialKeys(KeyEvent event){
@@ -91,6 +95,7 @@ public class CalculatorController {
             firstNumber = 0;
             operator = null;
             newNumber = false;
+            hasInput = false;
             return;
         } else if (display.getText().length() == 1
                 || (display.getText().startsWith("-")
@@ -116,10 +121,12 @@ public class CalculatorController {
         if(display.getText().equals("Error") || newNumber){ //newNumber, чтобы . к старому числу?
             display.setText("0.");
             newNumber = false;
+            hasInput = true;
             return;
         }
         if(!display.getText().contains(".")){
             display.appendText(".");
+            hasInput = true;
         }
     }
     @FXML
@@ -127,6 +134,7 @@ public class CalculatorController {
         if(display.getText().equals("Error")){
             return;
         }
+        hasInput = true;
         if (newNumber && operator != null) {
             display.setText("-0");
             newNumber = false;
@@ -183,11 +191,19 @@ public class CalculatorController {
                     return;
                 }
         }
+        if (!Double.isFinite(result)){
+            display.setText("Error");
+            newNumber = true;
+            operator = null;
+            return;
+        }
         display.setText(BigDecimal.valueOf(result)
+                .round(new MathContext(15))
                 .stripTrailingZeros()
                 .toPlainString());
         newNumber = true;
         operator = null;
+        hasInput = true;
     }
     @FXML
     private void handleSqrt(){
@@ -203,8 +219,17 @@ public class CalculatorController {
             operator = null;
             return;
         } else {
-            display.setText(String.valueOf(Math.sqrt(number)));
+            if (!Double.isFinite(Math.sqrt(number))){
+                display.setText("Error");
+                newNumber = true;
+                operator = null;
+                return;
+            }
+            display.setText(BigDecimal.valueOf(Math.sqrt(number))
+                    .stripTrailingZeros()
+                    .toPlainString());
             newNumber = operator == null;
+            hasInput = true;
         }
     }
     //-----------------------------------------------------------

@@ -9,7 +9,6 @@
       prefWidth="300"
       prefHeight="470"
       stylesheets="@calculator.css"
-      onKeyTyped="#handleKeyboard"
       focusTraversable="true"
       fillWidth="true">
 
