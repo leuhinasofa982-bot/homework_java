@@ -35,9 +35,28 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>org.example.Main</mainClass>
+                    <mainClass>${app.mainClass}</mainClass>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>calculator</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <app.mainClass>org.example.Main</app.mainClass>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>geometry</id>
+            <properties>
+                <app.mainClass>org.example.GeometryMain</app.mainClass>
+            </properties>
+        </profile>
+    </profiles>
 </project>
