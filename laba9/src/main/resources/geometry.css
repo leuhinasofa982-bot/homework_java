@@ -1,0 +1,87 @@
+@font-face {
+    src: url("static/Comfortaa-Regular.ttf");
+}
+
+@font-face {
+    src: url("static/Comfortaa-Bold.ttf");
+}
+.root {
+    -fx-background-color: #FF77C6;
+    -fx-padding: 12;
+    -fx-font-family: "Comfortaa";
+}
+
+.sidebar {
+    -fx-padding: 10 15 10 5;
+}
+
+.label {
+    -fx-text-fill: #54424B;
+    -fx-font-size: 14px;
+}
+
+.heading {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #A3F0DF;
+    -fx-text-fill: #008A75;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #00C2A9;
+    -fx-text-fill: white;
+}
+
+.button:pressed {
+    -fx-background-color: #008A75;
+    -fx-text-fill: white;
+}
+
+.figure-button {
+    -fx-pref-height: 85px;
+    -fx-alignment: center;
+}
+
+.clear-button {
+    -fx-background-color: #008A75;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-height: 45px;
+}
+
+.clear-button:hover {
+    -fx-background-color: #00C2A9;
+    -fx-text-fill: white;
+}
+
+.clear-button:pressed {
+    -fx-background-color: #006B5B;
+}
+
+.canvas {
+    -fx-background-color: #F7F1F5;
+    -fx-background-radius: 15;
+}
+
+.hint {
+    -fx-font-size: 13px;
+    -fx-padding: 15 0 3 0;
+}
+.figure-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #008A75;
+    -fx-stroke-width: 3;
+}
+
+.figure-button:hover .figure-icon {
+    -fx-stroke: white;
+}
+
+.figure-button:pressed .figure-icon {
+    -fx-stroke: white;
+}
