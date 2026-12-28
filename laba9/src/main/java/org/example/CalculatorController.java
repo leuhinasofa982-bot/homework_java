@@ -14,7 +14,7 @@ public class CalculatorController {
     @FXML
     private TextField display;
 
-    private double firstNumber;
+    private BigDecimal firstNumber = BigDecimal.ZERO;
     private String operator;
     private boolean newNumber = false;
     private boolean hasInput = false;
@@ -72,7 +72,7 @@ public class CalculatorController {
             }
         }
         operator = operation;
-        firstNumber = Double.parseDouble(display.getText());
+        firstNumber = new BigDecimal(display.getText());
         newNumber = true;
         hasInput = true;
     }
@@ -87,12 +87,14 @@ public class CalculatorController {
         } else if (event.getCode() == KeyCode.ESCAPE) {
             inputClear("AC");
             event.consume();
+        }else if (event.getCode() == KeyCode.SPACE) {
+            event.consume();
         }
     }
     private void inputClear(String command){
         if(command.equals("AC")){
             display.setText("0");
-            firstNumber = 0;
+            firstNumber = BigDecimal.ZERO;
             operator = null;
             newNumber = false;
             hasInput = false;
@@ -166,23 +168,23 @@ public class CalculatorController {
         if (operator == null || display.getText().equals("Error")){
             return;
         }
-        double secondNumber = Double.parseDouble(display.getText());
-        double result = 0;
+        BigDecimal secondNumber = new BigDecimal(display.getText());
+        BigDecimal result = BigDecimal.ZERO;
 
 
         switch (operator) {
             case "+":
-                result = firstNumber + secondNumber;
+                result = firstNumber.add(secondNumber);
                 break;
             case "−":
-                result = firstNumber - secondNumber;
+                result = firstNumber.subtract(secondNumber);
                 break;
             case "×":
-                result = firstNumber * secondNumber;
+                result = firstNumber.multiply(secondNumber);
                 break;
             case "÷":
-                if(secondNumber != 0.0){
-                    result = firstNumber / secondNumber;
+                if (secondNumber.compareTo(BigDecimal.ZERO) != 0){
+                    result = firstNumber.divide(secondNumber, MathContext.DECIMAL128);
                     break;
                 } else {
                     display.setText("Error");
@@ -191,16 +193,7 @@ public class CalculatorController {
                     return;
                 }
         }
-        if (!Double.isFinite(result)){
-            display.setText("Error");
-            newNumber = true;
-            operator = null;
-            return;
-        }
-        display.setText(BigDecimal.valueOf(result)
-                .round(new MathContext(15))
-                .stripTrailingZeros()
-                .toPlainString());
+        display.setText(result.stripTrailingZeros().toPlainString());
         newNumber = true;
         operator = null;
         hasInput = true;
@@ -212,22 +205,16 @@ public class CalculatorController {
             operator = null;
             return;
         }
-        double number = Double.parseDouble(display.getText());
-        if(number < 0) {
+        BigDecimal number = new BigDecimal(display.getText());
+        if (number.compareTo(BigDecimal.ZERO) < 0) {
             display.setText("Error");
             newNumber = true;
             operator = null;
             return;
         } else {
-            if (!Double.isFinite(Math.sqrt(number))){
-                display.setText("Error");
-                newNumber = true;
-                operator = null;
-                return;
-            }
-            display.setText(BigDecimal.valueOf(Math.sqrt(number))
-                    .stripTrailingZeros()
-                    .toPlainString());
+            BigDecimal result = number.sqrt(MathContext.DECIMAL128);
+
+            display.setText(result.stripTrailingZeros().toPlainString());
             newNumber = operator == null;
             hasInput = true;
         }

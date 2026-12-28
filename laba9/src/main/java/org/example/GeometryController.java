@@ -4,19 +4,20 @@ import geometry2d.Circle;
 import geometry2d.Rectangle;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
+import javafx.scene.Node;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Shape;
 import javafx.scene.input.MouseButton;
-import java.awt.*;
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 import javafx.geometry.Point2D;
 
 
 public class GeometryController {
     @FXML
     private Pane canvas;
+
+    private static final double margin = 15;
     private final Random random = new Random();
     //расстояние от курсора до точки отсчета курсора
     private double offsetX;
@@ -24,8 +25,8 @@ public class GeometryController {
 
     @FXML
     private void addRectangle(){
-        int length = ThreadLocalRandom.current().nextInt(30, 151);
-        int width = ThreadLocalRandom.current().nextInt(30, 151);
+        int length = random.nextInt(30, 151);
+        int width = random.nextInt(30, 151);
         Rectangle rectangle = new Rectangle(length, width); //хранит параметры\
 
         javafx.scene.shape.Rectangle view =
@@ -35,7 +36,7 @@ public class GeometryController {
                         ); //новый объект, отображает фигуру на экране
         view.setFill(randomColor());
 
-        double margin = 15;
+
         double maxX = canvas.getWidth() - view.getWidth() - 2 * margin;
         double maxY = canvas.getHeight() - view.getHeight() - 2 * margin;
         if (maxX < 0 || maxY < 0) {
@@ -54,7 +55,7 @@ public class GeometryController {
     }
     @FXML
     private void addCircle(){
-        int radius = ThreadLocalRandom.current().nextInt(20, 76);
+        int radius = random.nextInt(20, 76);
         Circle circle = new Circle(radius);
 
         javafx.scene.shape.Circle view =
@@ -62,7 +63,6 @@ public class GeometryController {
                         circle.getRadius());
         view.setFill(randomColor());
 
-        double margin = 15;
         double maxX = canvas.getWidth() - view.getRadius() * 2 - 2 * margin;
         double maxY = canvas.getHeight() - view.getRadius() * 2 - 2 * margin;
         if (maxX < 0 || maxY < 0) {
@@ -117,34 +117,50 @@ public class GeometryController {
                         event.getSceneY()
                 );
 
-                double x, y; //желаемые координаты
-                x = newMouse.getX() - offsetX;
-                y = newMouse.getY() - offsetY;
+                //желаемые координаты
+                double x = newMouse.getX() - offsetX;
+                double y = newMouse.getY() - offsetY;
 
-                double margin = 15;
-                Bounds bounds = view.getBoundsInLocal();
-
-                double minX = margin - bounds.getMinX();
-                double maxX = canvas.getWidth() - margin - bounds.getMaxX();
-                double minY = margin - bounds.getMinY();
-                double maxY = canvas.getHeight() - margin - bounds.getMaxY();
-
-                if(x < minX) {
-                    x = minX;
-                }
-                if(x > maxX){
-                    x = maxX;
-                }
-                if(y < minY) {
-                    y = minY;
-                }
-                if(y > maxY){
-                    y = maxY;
-                }
-
-                view.setLayoutX(x);
-                view.setLayoutY(y);
+                restrictPosition(view, x, y);
             }
         });
+    }
+
+    private void restrictPosition(Shape view, double x, double y) {
+        Bounds bounds = view.getBoundsInLocal();
+
+        double minX = margin - bounds.getMinX();
+        double maxX = canvas.getWidth() - margin - bounds.getMaxX();
+
+        double minY = margin - bounds.getMinY();
+        double maxY = canvas.getHeight() - margin - bounds.getMaxY();
+
+        x = Math.max(minX, Math.min(x, maxX));
+        y = Math.max(minY, Math.min(y, maxY));
+
+        view.setLayoutX(x);
+        view.setLayoutY(y);
+    }
+
+    @FXML
+    private void initialize() {
+        canvas.widthProperty().addListener(
+                (obs, oldWidth, newWidth) -> checkFiguresPosition()
+        );
+
+        canvas.heightProperty().addListener(
+                (obs, oldHeight, newHeight) -> checkFiguresPosition()
+        );
+    }
+    private void checkFiguresPosition() {
+        for (Node node : canvas.getChildren()) {
+            if (node instanceof Shape shape) {
+                restrictPosition(
+                        shape,
+                        shape.getLayoutX(),
+                        shape.getLayoutY()
+                );
+            }
+        }
     }
 }
