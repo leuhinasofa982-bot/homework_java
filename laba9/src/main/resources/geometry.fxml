@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.GeometryController"
+            prefWidth="850"
+            prefHeight="600"
+            stylesheets="@geometry.css">
+
+    <left>
+        <VBox spacing="15"
+              alignment="TOP_CENTER"
+              prefWidth="170"
+              styleClass="sidebar">
+
+            <Label text="Фигуры"
+                   styleClass="heading"/>
+
+            <Button styleClass="figure-button"
+                    maxWidth="Infinity"
+                    onAction="#addRectangle">
+                <graphic>
+                    <Rectangle width="60"
+                               height="40"
+                               styleClass="figure-icon"/>
+                </graphic>
+            </Button>
+            <Label text="Прямоугольник"/>
+
+
+            <Button styleClass="figure-button"
+                    maxWidth="Infinity"
+                    onAction="#addCircle">
+                <graphic>
+                    <Circle radius="25"
+                            styleClass="figure-icon"/>
+                </graphic>
+            </Button>
+            <Label text="Круг"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Очистить холст"
+                    styleClass="clear-button"
+                    maxWidth="Infinity"
+                    onAction="#clearCanvas"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <Pane fx:id="canvas"
+              styleClass="canvas"/>
+    </center>
+
+    <bottom>
+        <Label text="ЛКМ — перемещение · ПКМ — изменение цвета"
+               styleClass="hint"
+               maxWidth="Infinity"
+               alignment="CENTER"/>
+    </bottom>
+
+</BorderPane>
