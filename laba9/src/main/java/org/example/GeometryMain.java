@@ -16,6 +16,9 @@ public class GeometryMain extends Application {
 
         Scene scene = new Scene(loader.load());
 
+        stage.setMinWidth(600);
+        stage.setMinHeight(450);
+
         stage.setTitle("Геометрические фигуры");
         stage.setScene(scene);
         stage.show();

@@ -3,16 +3,24 @@ package org.example;
 import geometry2d.Circle;
 import geometry2d.Rectangle;
 import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Shape;
+import javafx.scene.input.MouseButton;
+import java.awt.*;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
+import javafx.geometry.Point2D;
 
 
 public class GeometryController {
     @FXML
     private Pane canvas;
     private final Random random = new Random();
+    //расстояние от курсора до точки отсчета курсора
+    private double offsetX;
+    private double offsetY;
 
     @FXML
     private void addRectangle(){
@@ -41,6 +49,7 @@ public class GeometryController {
         view.setLayoutY(y);
 
         view.setUserData(rectangle); //связь между графическим и математическим объектами
+        setupMouseEvents(view);
         canvas.getChildren().add(view);
     }
     @FXML
@@ -67,6 +76,7 @@ public class GeometryController {
         view.setLayoutY(y);
 
         view.setUserData(circle);
+        setupMouseEvents(view);
         canvas.getChildren().add(view);
     }
     @FXML
@@ -80,5 +90,61 @@ public class GeometryController {
         int blue = random.nextInt(256);
 
         return Color.rgb(red, green, blue);
+    }
+
+    private void setupMouseEvents(Shape view){
+        view.setOnMousePressed(event -> { //при нажатии мыши
+            if (event.getButton() == MouseButton.PRIMARY) {
+                view.toFront();
+
+                Point2D mouse = canvas.sceneToLocal( //пересчитывает координаты относительно canvas
+                        event.getSceneX(),
+                        event.getSceneY()
+                );
+                //разница от начала фигуры и мыши
+                offsetX = mouse.getX() - view.getLayoutX();
+                offsetY = mouse.getY() - view.getLayoutY();
+            }
+            if ( event.getButton() == MouseButton.SECONDARY){
+                view.setFill(randomColor());
+            }
+        });
+
+        view.setOnMouseDragged(event -> {
+            if(event.isPrimaryButtonDown()){
+                Point2D newMouse = canvas.sceneToLocal(
+                        event.getSceneX(),
+                        event.getSceneY()
+                );
+
+                double x, y; //желаемые координаты
+                x = newMouse.getX() - offsetX;
+                y = newMouse.getY() - offsetY;
+
+                double margin = 15;
+                Bounds bounds = view.getBoundsInLocal();
+
+                double minX = margin - bounds.getMinX();
+                double maxX = canvas.getWidth() - margin - bounds.getMaxX();
+                double minY = margin - bounds.getMinY();
+                double maxY = canvas.getHeight() - margin - bounds.getMaxY();
+
+                if(x < minX) {
+                    x = minX;
+                }
+                if(x > maxX){
+                    x = maxX;
+                }
+                if(y < minY) {
+                    y = minY;
+                }
+                if(y > maxY){
+                    y = maxY;
+                }
+
+                view.setLayoutX(x);
+                view.setLayoutY(y);
+            }
+        });
     }
 }
