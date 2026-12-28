@@ -1,0 +1,28 @@
+<configuration>
+    <property name="DIR" value="${chat.logs:-logs}"/>
+    <property name="FORMAT" value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{0} - %msg%n"/>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder><charset>UTF-8</charset><pattern>%level %msg%n</pattern></encoder>
+    </appender>
+    <appender name="CHAT" class="ch.qos.logback.core.FileAppender">
+        <file>${DIR}/chat.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder><charset>UTF-8</charset><pattern>${FORMAT}</pattern></encoder>
+    </appender>
+    <appender name="PROBLEMS" class="ch.qos.logback.core.FileAppender">
+        <file>${DIR}/errors.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <encoder><charset>UTF-8</charset><pattern>${FORMAT}</pattern></encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="CHAT"/>
+        <appender-ref ref="PROBLEMS"/>
+    </root>
+</configuration>
