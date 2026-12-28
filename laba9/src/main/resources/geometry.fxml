@@ -20,7 +20,8 @@
                    styleClass="heading"/>
 
             <Button styleClass="figure-button"
-                    maxWidth="Infinity">
+                    maxWidth="Infinity"
+                    onAction="#addRectangle">
                 <graphic>
                     <Rectangle width="60"
                                height="40"
@@ -31,7 +32,8 @@
 
 
             <Button styleClass="figure-button"
-                    maxWidth="Infinity">
+                    maxWidth="Infinity"
+                    onAction="#addCircle">
                 <graphic>
                     <Circle radius="25"
                             styleClass="figure-icon"/>
@@ -43,7 +45,8 @@
 
             <Button text="Очистить холст"
                     styleClass="clear-button"
-                    maxWidth="Infinity"/>
+                    maxWidth="Infinity"
+                    onAction="#clearCanvas"/>
 
         </VBox>
     </left>
