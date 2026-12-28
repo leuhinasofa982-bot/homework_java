@@ -25,13 +25,18 @@ public class GeometryController {
                         rectangle.getLength(),
                         rectangle.getWidth()
                         ); //новый объект, отображает фигуру на экране
-        view.setFill(Color.PINK);
+        view.setFill(randomColor());
 
-        double x = random.nextDouble() *
-                (canvas.getWidth() - rectangle.getWidth());
-        double y = random.nextDouble() *
-                (canvas.getHeight() - rectangle.getLength());
-        //где находится на холсте
+        double margin = 15;
+        double maxX = canvas.getWidth() - view.getWidth() - 2 * margin;
+        double maxY = canvas.getHeight() - view.getHeight() - 2 * margin;
+        if (maxX < 0 || maxY < 0) {
+            return;
+        }
+
+        double x = margin + random.nextDouble() * maxX;
+        double y = margin + random.nextDouble() * maxY;
+        //где на холсте
         view.setLayoutX(x);
         view.setLayoutY(y);
 
@@ -46,12 +51,18 @@ public class GeometryController {
         javafx.scene.shape.Circle view =
                 new javafx.scene.shape.Circle(
                         circle.getRadius());
-        view.setFill(Color.TEAL);
+        view.setFill(randomColor());
 
-        double x = radius + random.nextDouble() *
-                (canvas.getWidth() - 2 * radius);
-        double y = radius + random.nextDouble() *
-                (canvas.getHeight() - 2 * radius);
+        double margin = 15;
+        double maxX = canvas.getWidth() - view.getRadius() * 2 - 2 * margin;
+        double maxY = canvas.getHeight() - view.getRadius() * 2 - 2 * margin;
+        if (maxX < 0 || maxY < 0) {
+            return;
+        }
+
+        double x = margin + view.getRadius() + random.nextDouble() * maxX;
+        double y = margin + view.getRadius() + random.nextDouble() * maxY;
+        //где на холсте
         view.setLayoutX(x);
         view.setLayoutY(y);
 
@@ -61,5 +72,13 @@ public class GeometryController {
     @FXML
     private void clearCanvas(){
         canvas.getChildren().clear();
+    }
+
+    private Color randomColor(){
+        int red = random.nextInt(256);
+        int green = random.nextInt(256);
+        int blue = random.nextInt(256);
+
+        return Color.rgb(red, green, blue);
     }
 }
